@@ -1,0 +1,39 @@
+name: bench
+on:
+  workflow_dispatch:
+    inputs:
+      variant:
+        description: 'Variant directory under variants/'
+        required: true
+        default: 'baseline'
+        type: string
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Run variant twice (determinism + wall)
+        run: |
+          set -e
+          V="${{ inputs.variant }}"
+          echo "variant=$V"
+          node --version
+          s1=$(date +%s%N)
+          MAKEFUN_INPUT_DIR=practice-input MAKEFUN_OUTPUT_DIR=out1 node "variants/$V/main.ts"
+          e1=$(date +%s%N)
+          echo "wall_run1_ms=$(( (e1 - s1) / 1000000 ))"
+          s2=$(date +%s%N)
+          MAKEFUN_INPUT_DIR=practice-input MAKEFUN_OUTPUT_DIR=out2 node "variants/$V/main.ts"
+          e2=$(date +%s%N)
+          echo "wall_run2_ms=$(( (e2 - s2) / 1000000 ))"
+          diff -r out1 out2 && echo DETERMINISM_OK
+      - name: Score run 1 with the kit checker
+        run: node bench/verify.mjs out1 practice-reference
+      - name: Stats run (logged node totals)
+        run: |
+          node "variants/${{ inputs.variant }}/main.ts" --stats practice-input out-stats 2>stats.log || true
+          grep -oE "nodes=[0-9]+" stats.log | awk -F= '{s+=$2} END {print "total_logged_nodes=" s}' || true
+          tail -3 stats.log || true
