@@ -1,0 +1,17 @@
+variant=baseline
+v24.22.3
+wall_run1_ms=10961
+wall_run2_ms=10688
+DETERMINISM_OK
+i001 moves=16 points=812500 valid=true solved in 16 moves; par is 14, the scramble's length 16
+i002 moves=19 points=698615 valid=true solved in 19 moves; par is 15, the scramble's length 17
+i003 moves=19 points=634349 valid=true solved in 19 moves; par is 14, the scramble's length 16
+i004 moves=20 points=592000 valid=true solved in 20 moves; par is 14, the scramble's length 16
+i005 moves=19 points=767313 valid=true solved in 19 moves; par is 16, the scramble's length 18
+i006 moves=20 points=592000 valid=true solved in 20 moves; par is 14, the scramble's length 16
+i007 moves=20 points=592000 valid=true solved in 20 moves; par is 14, the scramble's length 16
+i008 moves=19 points=698615 valid=true solved in 19 moves; par is 15, the scramble's length 17
+i009 moves=19 points=767313 valid=true solved in 19 moves; par is 16, the scramble's length 18
+i010 moves=19 points=698615 valid=true solved in 19 moves; par is 15, the scramble's length 17
+answered=10/10 SCORE=685332
+total_logged_nodes=42649172
